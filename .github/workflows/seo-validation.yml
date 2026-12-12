@@ -20,5 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check generated sitemap
+        run: node scripts/generate-sitemap.mjs --check
       - name: Run SEO quality gate
         run: node scripts/seo-audit.mjs
