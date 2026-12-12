@@ -50,7 +50,7 @@ for (const file of PUBLIC_SITEMAP_PATHS) {
   check(html.includes(sitemapHref), `${file} must link to the HTML sitemap.`);
   for (const match of html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) {
     const rawHref = match[1].replace(/&amp;/g, "&").trim();
-    if (!rawHref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(rawHref)) continue;
+    if (!rawHref || rawHref.includes("${") || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(rawHref)) continue;
     const target = new URL(rawHref, new URL(file, SITE_URL));
     if (target.origin !== new URL(SITE_URL).origin) continue;
     const rootPath = new URL(SITE_URL).pathname;
