@@ -46,7 +46,8 @@ for (const file of PUBLIC_SITEMAP_PATHS) {
 
 for (const file of PUBLIC_SITEMAP_PATHS) {
   const html = await read(file);
-  check(html.includes(file === "index.html" ? 'href="pages/sitemap.html"' : 'href="../pages/sitemap.html"'), `${file} must link to the HTML sitemap.`);
+  const sitemapHref = file === "index.html" ? 'href="pages/sitemap.html"' : file === "pages/sitemap.html" ? 'href="sitemap.html"' : 'href="../pages/sitemap.html"';
+  check(html.includes(sitemapHref), `${file} must link to the HTML sitemap.`);
   for (const match of html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) {
     const rawHref = match[1].replace(/&amp;/g, "&").trim();
     if (!rawHref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(rawHref)) continue;
