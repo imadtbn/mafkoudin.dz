@@ -3,6 +3,7 @@ export const PUBLIC_SITEMAP_PATHS = Object.freeze([
   "index.html",
   "pages/states.html",
   "pages/statistics.html",
+  "pages/missing-person-guide.html",
   "pages/about.html",
   "pages/contact.html",
   "pages/privacy.html",
