@@ -4042,3 +4042,42 @@ input, select, textarea, .form-control, .form-select {
   .emergency-bar a { font-size: .61rem; padding-inline: .18rem; }
   .hero-buttons .btn-hero { font-size: .82rem; }
 }
+
+
+/* Mobile emergency bar: keep the heading on its own row and the three calls side by side. */
+@media (max-width: 767.98px) {
+  .emergency-bar .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-items: stretch;
+    gap: .28rem;
+    white-space: normal;
+  }
+
+  .emergency-bar .container > span {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-bottom: .1rem;
+    text-align: center;
+  }
+
+  .emergency-bar .container > a {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding-inline: .2rem;
+    font-size: clamp(.56rem, 2.1vw, .72rem);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .emergency-bar .container { gap: .2rem; }
+  .emergency-bar .container > a {
+    padding-inline: .12rem;
+    font-size: .56rem;
+  }
+}
