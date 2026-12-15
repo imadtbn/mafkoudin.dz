@@ -1,3 +1,30 @@
+document.addEventListener("DOMContentLoaded", async () => {
+  await window.siteDataReady;
+
+  // ✅ دعم البحث عبر URL Parameter (?q=...)
+  const urlParams = new URLSearchParams(window.location.search);
+  const q = urlParams.get("q");
+  if (q) {
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+      searchInput.value = q;
+    }
+  }
+
+  updateStats();
+  populateStates();
+  populateMunicipalities("");
+  renderCards(demoData.persons);
+
+  // إذا كان هناك بحث من URL، طبّقه فورًا
+  if (q) {
+    filterPersons();
+  }
+
+  // ... باقي الكود
+});
+
+
 const SITE_URL = "https://imadtbn.github.io/mafkoudin.dz";
 const SITE_NAME = "مفقودين الجزائر | Mafkoudin DZ";
 
