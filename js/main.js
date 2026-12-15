@@ -660,25 +660,11 @@ function initScrollAnimations() {
 }
 
 // ============================================
-// MOBILE MENU
-// ============================================
-function initMobileMenu() {
-  const toggler = document.querySelector(".navbar-toggler");
-  const collapse = document.querySelector(".navbar-collapse");
-  if (toggler && collapse) {
-    toggler.addEventListener("click", () => {
-      collapse.classList.toggle("show");
-    });
-  }
-}
-
-// ============================================
 // INITIALIZATION
 // ============================================
 document.addEventListener("DOMContentLoaded", () => {
   initLazyLoading();
   initScrollAnimations();
-  initMobileMenu();
 });
 
 // Disable legacy offline caching so public report submissions always use the latest API configuration and form logic.
