@@ -3993,21 +3993,35 @@ input, select, textarea, .form-control, .form-select {
 
 @media (max-width: 767.98px) {
   .emergency-bar { padding-block: .45rem; }
+  /* The label gets its own row; the three call actions share the next row. */
   .emergency-bar .container {
-    gap: .28rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: .35rem;
     padding-inline: .65rem;
+    white-space: nowrap;
   }
   .emergency-bar .container > span {
+    grid-column: 1 / -1;
+    justify-self: center;
     font-size: .7rem;
     letter-spacing: -.02em;
+    line-height: 1.35;
   }
   .emergency-bar .container > span i { margin-inline-end: .2rem !important; }
   .emergency-bar a {
-    flex: 1 1 0;
-    padding: .36rem .28rem;
-    gap: .22rem;
-    font-size: clamp(.62rem, 2.35vw, .76rem);
+    display: inline-flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: .36rem .12rem;
+    gap: .18rem;
+    font-size: clamp(.58rem, 2.25vw, .74rem);
     border-radius: 8px;
+    white-space: nowrap;
   }
   .emergency-bar a i { margin: 0 !important; }
   .hero-section { padding-block: 2.25rem 2.6rem; }
@@ -4037,8 +4051,8 @@ input, select, textarea, .form-control, .form-select {
   }
 }
 @media (max-width: 360px) {
-  .emergency-bar .container { gap: .2rem; padding-inline: .45rem; }
+  .emergency-bar .container { gap: .22rem; padding-inline: .45rem; }
   .emergency-bar .container > span { font-size: .64rem; }
-  .emergency-bar a { font-size: .61rem; padding-inline: .18rem; }
+  .emergency-bar a { font-size: .56rem; padding-inline: .08rem; gap: .12rem; }
   .hero-buttons .btn-hero { font-size: .82rem; }
 }
