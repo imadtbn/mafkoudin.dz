@@ -3898,3 +3898,147 @@ input, select, textarea, .form-control, .form-select {
   line-height: 1.6;
 }
 ::placeholder { font-family: "Tajawal", Arial, Tahoma, sans-serif; }
+
+
+/* =========================================================
+   HOMEPAGE MOBILE POLISH — emergency contacts + hero content
+   Scoped overrides: preserve existing layout and brand tokens.
+   ========================================================= */
+.emergency-bar {
+  background: linear-gradient(105deg, #183449 0%, #204858 58%, #286e6a 100%);
+  animation: none;
+  padding-block: .55rem;
+}
+.emergency-bar .container {
+  flex-wrap: nowrap;
+  gap: clamp(.25rem, 1vw, .55rem);
+  min-width: 0;
+  white-space: nowrap;
+}
+.emergency-bar .container > span {
+  flex: 0 0 auto;
+  color: #f4f1e8;
+  font-weight: 800;
+  font-size: .82rem;
+}
+.emergency-bar a {
+  flex: 0 1 auto;
+  min-width: 0;
+  justify-content: center;
+  gap: .35rem;
+  padding: .38rem .65rem;
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 999px;
+  font-size: .82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.emergency-bar a:hover,
+.emergency-bar a:focus-visible {
+  color: #183449;
+  background: #f4f1e8;
+  border-color: #f4f1e8;
+  box-shadow: 0 4px 12px rgba(0,0,0,.16);
+  transform: translateY(-1px);
+}
+.emergency-bar a:active { transform: scale(.97); }
+
+.hero-content { max-width: 690px; }
+.hero-title {
+  max-width: 15ch;
+  margin-bottom: 1.15rem;
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.hero-subtitle {
+  max-width: 620px;
+  margin-bottom: 1rem;
+  color: #f0f5f4;
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.9;
+  opacity: 1;
+}
+.hero-description { font-weight: 600; }
+.hero-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .8rem 1rem;
+  margin-top: .9rem;
+  border: 1px solid rgba(255,255,255,.24);
+  border-right: 3px solid #a9d9d1;
+  border-radius: 10px;
+  background: rgba(9,28,39,.24);
+  color: #f7f8f5;
+  font-size: .96rem;
+}
+.hero-disclaimer i {
+  flex: 0 0 auto;
+  margin-top: .35rem;
+  color: #b9e3dc;
+}
+.hero-dua {
+  margin: .9rem 0 1.25rem;
+  color: #d7ebe6;
+  font-size: .98rem;
+  font-weight: 700;
+}
+.hero-buttons { align-items: stretch; gap: .75rem; }
+.hero-buttons .btn-hero { justify-content: center; }
+
+@media (max-width: 767.98px) {
+  .emergency-bar { padding-block: .45rem; }
+  .emergency-bar .container {
+    gap: .28rem;
+    padding-inline: .65rem;
+  }
+  .emergency-bar .container > span {
+    font-size: .7rem;
+    letter-spacing: -.02em;
+  }
+  .emergency-bar .container > span i { margin-inline-end: .2rem !important; }
+  .emergency-bar a {
+    flex: 1 1 0;
+    padding: .36rem .28rem;
+    gap: .22rem;
+    font-size: clamp(.62rem, 2.35vw, .76rem);
+    border-radius: 8px;
+  }
+  .emergency-bar a i { margin: 0 !important; }
+  .hero-section { padding-block: 2.25rem 2.6rem; }
+  .hero-content { text-align: right; }
+  .hero-title {
+    max-width: 18ch;
+    margin-bottom: .9rem;
+    font-size: clamp(1.85rem, 7.2vw, 2.45rem);
+    line-height: 1.38;
+  }
+  .hero-subtitle {
+    margin-bottom: .75rem;
+    font-size: clamp(.96rem, 3.7vw, 1.05rem);
+    line-height: 1.85;
+  }
+  .hero-disclaimer { padding: .7rem .8rem; font-size: .9rem; }
+  .hero-dua { margin-block: .75rem 1rem; font-size: .92rem; }
+  .hero-buttons { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; }
+  .hero-buttons .btn-hero {
+    min-width: 0;
+    min-height: 50px;
+    padding: .72rem .45rem;
+    gap: .4rem;
+    font-size: .9rem;
+    line-height: 1.35;
+    white-space: normal;
+  }
+}
+@media (max-width: 360px) {
+  .emergency-bar .container { gap: .2rem; padding-inline: .45rem; }
+  .emergency-bar .container > span { font-size: .64rem; }
+  .emergency-bar a { font-size: .61rem; padding-inline: .18rem; }
+  .hero-buttons .btn-hero { font-size: .82rem; }
+}
